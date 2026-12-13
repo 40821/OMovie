@@ -1,0 +1,25 @@
+{
+  "updatedAt": "2026-12-13T12:50:56Z",
+  "windows": {
+    "version": "1.3.36",
+    "tag": "v1.3.36",
+    "name": "OMovie 1.3.36 · Windows",
+    "notes": "Windows 1.3.36（x64）\n\n- 更新检查优先读自建更新源，失败回退 GitHub\n- 失败时用 48 小时缓存，国内网络也能提示新版本\n- 下载、安装并重启、安装后清理临时包",
+    "url": "https://github.com/40821/OMovie/releases/download/v1.3.36/OMovie-1.3.36-setup.exe",
+    "size": 74977913,
+    "sha256": "cfd335e2e8c497f8da0c2eb6ed6aca23ea6a33846221df78e386c6996f5e21b8",
+    "page": "https://github.com/40821/OMovie/releases/tag/v1.3.36",
+    "publishedAt": "2026-12-13T12:50:56Z"
+  },
+  "android": {
+    "version": "3.2.3",
+    "tag": "v3.2.3",
+    "name": "OMovie 3.2.3 · Android",
+    "notes": "安卓 3.2.3（versionCode 2870）\n\n- 更新检查优先读自建更新源，失败回退 GitHub\n- 失败时用 48 小时缓存\n- 下载、校验、覆盖安装、安装后清理保持不变",
+    "url": "https://github.com/40821/OMovie/releases/download/v3.2.3/OMovie-3.2.3.apk",
+    "size": 23788672,
+    "sha256": "de3f73e3ed1272a3ead78ad16264562b29010999c15437502e411d8a06f6598f",
+    "page": "https://github.com/40821/OMovie/releases/tag/v3.2.3",
+    "publishedAt": "2026-12-13T12:50:56Z"
+  }
+}
