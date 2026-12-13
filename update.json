@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-13T12:50:56Z",
+  "updatedAt": "2026-12-13T15:31:00Z",
   "windows": {
-    "version": "1.3.36",
-    "tag": "v1.3.36",
-    "name": "OMovie 1.3.36 · Windows",
-    "notes": "Windows 1.3.36（x64）\n\n- 更新检查优先读自建更新源，失败回退 GitHub\n- 失败时用 48 小时缓存，国内网络也能提示新版本\n- 下载、安装并重启、安装后清理临时包",
-    "url": "https://github.com/40821/OMovie/releases/download/v1.3.36/OMovie-1.3.36-setup.exe",
-    "size": 74977913,
-    "sha256": "cfd335e2e8c497f8da0c2eb6ed6aca23ea6a33846221df78e386c6996f5e21b8",
-    "page": "https://github.com/40821/OMovie/releases/tag/v1.3.36",
-    "publishedAt": "2026-12-13T12:50:56Z"
+    "version": "1.3.37",
+    "tag": "v1.3.37",
+    "name": "OMovie 1.3.37 · Windows",
+    "notes": "Windows 1.3.37（x64）\n\n- 小窗收起控件时不再隐藏鼠标指针，点击才唤出控制条\n- 小窗保持 16:9 比例缩放\n- 全屏按 Esc 仅退出全屏，不再直接关闭播放器",
+    "url": "https://github.com/40821/OMovie/releases/download/v1.3.37/OMovie-1.3.37-setup.exe",
+    "size": 75005619,
+    "sha256": "f73ac932b5520d2aef83d84b7516c63470f4628d5d998eeb6e932ea5dfbea014",
+    "page": "https://github.com/40821/OMovie/releases/tag/v1.3.37",
+    "publishedAt": "2026-12-13T15:31:00Z"
   },
   "android": {
     "version": "3.2.3",
