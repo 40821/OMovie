@@ -1,33 +1,33 @@
 {
-  "updatedAt": "2026-12-16T04:15:00Z",
+  "updatedAt": "2026-12-16T10:25:13Z",
   "windows": {
-    "version": "1.3.40",
-    "tag": "v1.3.40",
-    "name": "OMovie 1.3.40 · Windows",
-    "notes": "Windows 1.3.40（x64）\n\n- 更新下载新增加速源（gh-proxy / ghfast），失败自动回退到 GitHub 官方 Release\n- 下载完成后强制校验 SHA-256，校验不过自动换源重下\n- 保留后台更新、进度与预计时间、取消时清理半截安装包",
-    "url": "https://github.com/40821/OMovie/releases/download/v1.3.40/OMovie-1.3.40-setup.exe",
+    "version": "1.3.41",
+    "tag": "v1.3.41",
+    "name": "OMovie 1.3.41 · Windows",
+    "notes": "Windows 1.3.41（x64）\n\n- 更新下载升级为 8 线程分片并发（Range），单连接被限速时明显更快\n- 分片失败自动重试；源不支持 Range 时自动回退单连接；仍会依次尝试加速源与 GitHub 官方\n- 下载后强制校验 SHA-256",
+    "url": "https://github.com/40821/OMovie/releases/download/v1.3.41/OMovie-1.3.41-setup.exe",
     "mirrors": [
-      "https://gh-proxy.com/https://github.com/40821/OMovie/releases/download/v1.3.40/OMovie-1.3.40-setup.exe",
-      "https://ghfast.top/https://github.com/40821/OMovie/releases/download/v1.3.40/OMovie-1.3.40-setup.exe"
+      "https://gh-proxy.com/https://github.com/40821/OMovie/releases/download/v1.3.41/OMovie-1.3.41-setup.exe",
+      "https://ghfast.top/https://github.com/40821/OMovie/releases/download/v1.3.41/OMovie-1.3.41-setup.exe"
     ],
-    "size": 74993284,
-    "sha256": "0edda52ee1e747da3d71883c6e7c36199c273c0828c9447394e7d3c6702c4ec8",
-    "page": "https://github.com/40821/OMovie/releases/tag/v1.3.40",
-    "publishedAt": "2026-12-16T04:15:00Z"
+    "size": 74983509,
+    "sha256": "1e770dbdc5e46ae71736130f549cb7292b9350c54cfa071798c99ad1d0a6a8f6",
+    "page": "https://github.com/40821/OMovie/releases/tag/v1.3.41",
+    "publishedAt": "2026-12-16T10:25:13Z"
   },
   "android": {
-    "version": "3.2.4",
-    "tag": "v3.2.4",
-    "name": "OMovie 3.2.4 · Android",
-    "notes": "安卓 3.2.4（versionCode 2871）\n\n- 更新下载新增加速源（gh-proxy / ghfast），失败自动回退到 GitHub 官方 Release\n- 下载完成后强制校验 SHA-256，校验不过自动换源重下\n- 后台更新：选择更新后关闭弹窗后台下载，完成后自动调起安装\n- 设置 → 检查更新：显示下载进度（百分比 + 预计剩余时间），可取消并清理半截安装包",
-    "url": "https://github.com/40821/OMovie/releases/download/v3.2.4/OMovie-3.2.4.apk",
+    "version": "3.2.5",
+    "tag": "v3.2.5",
+    "name": "OMovie 3.2.5 · Android",
+    "notes": "安卓 3.2.5（versionCode 2872）\n\n- 更新下载升级为 6 线程分片并发（Range），单连接被限速时明显更快\n- 分片失败自动重试；源不支持 Range 时自动回退单连接；仍会依次尝试加速源与 GitHub 官方\n- 下载后强制校验 SHA-256",
+    "url": "https://github.com/40821/OMovie/releases/download/v3.2.5/OMovie-3.2.5.apk",
     "mirrors": [
-      "https://gh-proxy.com/https://github.com/40821/OMovie/releases/download/v3.2.4/OMovie-3.2.4.apk",
-      "https://ghfast.top/https://github.com/40821/OMovie/releases/download/v3.2.4/OMovie-3.2.4.apk"
+      "https://gh-proxy.com/https://github.com/40821/OMovie/releases/download/v3.2.5/OMovie-3.2.5.apk",
+      "https://ghfast.top/https://github.com/40821/OMovie/releases/download/v3.2.5/OMovie-3.2.5.apk"
     ],
-    "size": 23805046,
-    "sha256": "c885f1c938fdc4df25032bc79c3f9be0f72788888420d59462b33ef603818c60",
-    "page": "https://github.com/40821/OMovie/releases/tag/v3.2.4",
-    "publishedAt": "2026-12-16T04:15:00Z"
+    "size": 23805054,
+    "sha256": "bd02e92f02ddf97ea0da4f2ea0ab02e015ac780a22816f2051982d68b247b91e",
+    "page": "https://github.com/40821/OMovie/releases/tag/v3.2.5",
+    "publishedAt": "2026-12-16T10:25:13Z"
   }
 }
