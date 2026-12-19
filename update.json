@@ -1,33 +1,33 @@
 {
-  "updatedAt": "2026-12-18T17:24:03Z",
+  "updatedAt": "2026-12-19T16:50:11Z",
   "windows": {
-    "version": "1.3.47",
-    "tag": "v1.3.47",
-    "name": "OMovie 1.3.47 · Windows",
-    "notes": "OMovie 1.3.47 · Windows（x64）\n\n- 新增 HDR 开关（播放器右上角设置内置），按画面亮部亮度自动调节强度，高光不溢出\n- 开启 HDR 时全屏播放 HDR ON 动画；实时详情显示 HDR ON / 原生 HDR / 杜比视界\n- 设置新增「检测设备支持规格」，可检测 HDR、杜比视界、全景声等\n- 修复分辨率读取与显示输出信息；实时详情音频新增采样率、位深\n- 封面新增 HDR / 杜比视界角标\n- 修复夸克画质档位缺失（仅剩流畅/原画）的问题",
-    "url": "https://github.com/40821/OMovie/releases/download/v1.3.47/OMovie-1.3.47-setup.exe",
+    "version": "1.3.48",
+    "tag": "v1.3.48",
+    "name": "OMovie 1.3.48 · Windows",
+    "notes": "OMovie 1.3.48 · Windows（x64）\n\n- 开启 HDR 时轻微提升整体亮度，增强 HDR 变化感\n- 高光仍使用柔和压缩，避免过曝和细节丢失",
+    "url": "https://github.com/40821/OMovie/releases/download/v1.3.48/OMovie-1.3.48-setup.exe",
     "mirrors": [
-      "https://gh-proxy.com/https://github.com/40821/OMovie/releases/download/v1.3.47/OMovie-1.3.47-setup.exe",
-      "https://ghfast.top/https://github.com/40821/OMovie/releases/download/v1.3.47/OMovie-1.3.47-setup.exe"
+      "https://gh-proxy.com/https://github.com/40821/OMovie/releases/download/v1.3.48/OMovie-1.3.48-setup.exe",
+      "https://ghfast.top/https://github.com/40821/OMovie/releases/download/v1.3.48/OMovie-1.3.48-setup.exe"
     ],
-    "size": 75887914,
-    "sha256": "689d3ebe0dea72b703c089b671dd026d0741bedd181c78268b4f6d501821b30b",
-    "page": "https://github.com/40821/OMovie/releases/tag/v1.3.47",
-    "publishedAt": "2026-12-18T17:24:03Z"
+    "size": 75897328,
+    "sha256": "7aa312f305601ef3f7d2071fea8e8b72b8648a179149a980fa9f241be67e2414",
+    "page": "https://github.com/40821/OMovie/releases/tag/v1.3.48",
+    "publishedAt": "2026-12-19T16:50:11Z"
   },
   "android": {
-    "version": "3.2.6",
-    "tag": "v3.2.6",
-    "name": "OMovie 3.2.6 · Android",
-    "notes": "安卓 3.2.6（versionCode 2873）\n\n- 下载前并发测速：gh-proxy / ghfast / GitHub 官方中自动选最快的源\n- 6 线程分片并发下载（Range），单连接被限速时明显更快；失败自动重试并换源\n- 下载后强制校验 SHA-256",
-    "url": "https://github.com/40821/OMovie/releases/download/v3.2.6/OMovie-3.2.6.apk",
+    "version": "3.5.1",
+    "tag": "v3.5.1",
+    "name": "OMovie 3.5.1 · Android",
+    "notes": "OMovie 3.5.1 · Android\n\n- 开启 HDR 时轻微提升整体亮度，增强 HDR 变化感\n- 自适应亮部与暗部，保留高光和暗部细节\n- 实时详情显示 OMovie HDR\n- 音频详情补充位深度信息\n- 修复小窗模式进入时自动暂停的问题",
+    "url": "https://github.com/40821/OMovie/releases/download/v3.5.1/OMovie-3.5.1.apk",
     "mirrors": [
-      "https://gh-proxy.com/https://github.com/40821/OMovie/releases/download/v3.2.6/OMovie-3.2.6.apk",
-      "https://ghfast.top/https://github.com/40821/OMovie/releases/download/v3.2.6/OMovie-3.2.6.apk"
+      "https://gh-proxy.com/https://github.com/40821/OMovie/releases/download/v3.5.1/OMovie-3.5.1.apk",
+      "https://ghfast.top/https://github.com/40821/OMovie/releases/download/v3.5.1/OMovie-3.5.1.apk"
     ],
-    "size": 23805057,
-    "sha256": "e2ac5fc0f36d0db7f104ac49fc8bd93434945e4169d61cd6bf2a98468ca5d0a6",
-    "page": "https://github.com/40821/OMovie/releases/tag/v3.2.6",
-    "publishedAt": "2026-12-16T11:00:21Z"
+    "size": 23919777,
+    "sha256": "646d43568bc078812c0971294a0cc14b61b0cbe7d1b79281cfcadde55851ba5c",
+    "page": "https://github.com/40821/OMovie/releases/tag/v3.5.1",
+    "publishedAt": "2026-12-19T16:50:11Z"
   }
 }
