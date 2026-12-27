@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T15:19:23Z",
+  "updatedAt": "2026-12-27T15:58:57Z",
   "site": "https://121.199.18.2.sslip.io/",
   "windows": {
     "version": "1.4.0",
@@ -14,17 +14,17 @@
     "publishedAt": "2026-12-27T14:36:00Z"
   },
   "android": {
-    "version": "3.6.28",
-    "tag": "v3.6.28",
-    "name": "OMovie 3.6.28 · Android（精简版）",
-    "notes": "OMovie 3.6.28 · Android\n\n- 更新链路加固：更新清单改为自建服务器 → 官网 → 直连 IP 三源切换；下载新增直连 IP HTTP 备用线路、可用源测速切换、Range 断点续传与 SHA-256 校验，修复更新提示连接失败\n- 底部导航栏液态玻璃去高光：去掉白色月牙亮带与选中光斑，改为烟熏暗底 + 1dp 极细湿边，提高透明度与真实感\n- 封面品质角标统一设计语言：4K 香槟金、HDR 冰蓝、DV 紫罗兰，均为深色半透明底 + 彩色细描边 + 同色粗体字\n- 保持约 5 MB 精简体积与原签名，可直接覆盖升级",
-    "url": "https://121.199.18.2.sslip.io/downloads/OMovie-3.6.28.apk",
+    "version": "3.6.31",
+    "tag": "v3.6.31",
+    "name": "OMovie 3.6.31 · Android（精简版）",
+    "notes": "OMovie 3.6.31 · Android\n\n- 更新链路加固：更新清单自建服务器 → 官网 → 直连 IP 三源切换；下载支持直连 IP HTTP 备用、Range 续传与 SHA-256 校验，修复更新连接失败\n- 底部导航栏更自然简洁：选中柔光移到按钮正中心，提高悬浮块透明度，去掉多余高光、拖尾以及两层遮罩/投影\n- 封面角标统一设计语言：4K 香槟金、HDR 冰蓝、DV 紫罗兰\n- 保持约 5 MB 精简体积与原签名，可直接覆盖升级",
+    "url": "https://121.199.18.2.sslip.io/downloads/OMovie-3.6.31.apk",
     "mirrors": [
-      "http://121.199.18.2/downloads/OMovie-3.6.28.apk"
+      "http://121.199.18.2/downloads/OMovie-3.6.31.apk"
     ],
-    "size": 5004851,
-    "sha256": "00f57444f5a5f36ab560766bfa9c60d2b70174598f2e15cda5e660890bf27a93",
+    "size": 5004858,
+    "sha256": "6d1c2c98d86ea79eca19f3deeee74a47d0e6b0f100573c458801183c33e30335",
     "page": "https://121.199.18.2.sslip.io/",
-    "publishedAt": "2026-12-27T15:19:23Z"
+    "publishedAt": "2026-12-27T15:58:57Z"
   }
 }
