@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T10:00:42Z",
+  "updatedAt": "2026-12-27T10:39:46Z",
   "site": "https://121.199.18.2.sslip.io/",
   "windows": {
     "version": "1.4.0",
@@ -14,15 +14,15 @@
     "publishedAt": "2026-12-27T07:42:00Z"
   },
   "android": {
-    "version": "3.6.22",
-    "tag": "v3.6.22",
-    "name": "OMovie 3.6.22 · Android",
-    "notes": "OMovie 3.6.22 · Android\n\n- 影片详情短评升级：每页 12 条，支持上一页 / 下一页翻页查看\n- 仍一次加载 8 页并整份缓存在本地，翻页不重复请求豆瓣\n- 翻页自动回到短评标题，并避开顶部悬浮按钮",
-    "url": "https://121.199.18.2.sslip.io/downloads/OMovie-3.6.22.apk",
+    "version": "3.6.23",
+    "tag": "v3.6.23",
+    "name": "OMovie 3.6.23 · Android（精简版）",
+    "notes": "OMovie 3.6.23 · Android\n\n- 体积精简：从约 24 MB 降至约 5 MB，功能不变\n- release 开启 R8 代码压缩，自动移除未使用的图标与依赖代码\n- 精简 FFmpeg 调试符号，仅保留 arm64-v8a（64 位）架构\n- 仍保持原有签名，可直接覆盖升级",
+    "url": "https://121.199.18.2.sslip.io/downloads/OMovie-3.6.23.apk",
     "mirrors": [],
-    "size": 24121184,
-    "sha256": "7a5a3bee8ffd95155cf34b06aa34e70ae2fc4614163dd71fd4b315145b1513f5",
+    "size": 4988462,
+    "sha256": "34fc6d2d36f619d460cd11fbe6e58d3c5627d5ce258ccfa3fff5b0a6b0f5c6e8",
     "page": "https://121.199.18.2.sslip.io/",
-    "publishedAt": "2026-12-27T08:45:00Z"
+    "publishedAt": "2026-12-27T10:39:46Z"
   }
 }
