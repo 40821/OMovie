@@ -1,33 +1,28 @@
 {
-  "updatedAt": "2026-12-27T04:36:55Z",
+  "updatedAt": "2026-12-27T10:00:42Z",
+  "site": "https://121.199.18.2.sslip.io/",
   "windows": {
-    "version": "1.3.58",
-    "tag": "v1.3.58",
-    "name": "OMovie 1.3.58 · Windows",
-    "notes": "OMovie 1.3.58 · Windows（x64）\n\n- 影片详情短评升级：一次加载 8 页（每页 20 条，按豆瓣接口上限最多约 150 条）\n- 短评整份缓存在本地，重新打开详情或展开更多不再重复请求豆瓣；旧版 8 条缓存自动重拉一次\n- 默认展示 12 条短评，底部支持“展开更多短评”每次追加 20 条\n- 标题栏显示短评总条数与本地缓存状态",
-    "url": "https://github.com/40821/OMovie/releases/download/v1.3.58/OMovie-1.3.58-setup.exe",
-    "mirrors": [
-      "https://gh-proxy.com/https://github.com/40821/OMovie/releases/download/v1.3.58/OMovie-1.3.58-setup.exe",
-      "https://ghfast.top/https://github.com/40821/OMovie/releases/download/v1.3.58/OMovie-1.3.58-setup.exe"
-    ],
-    "size": 75975195,
-    "sha256": "5efd6d0dc6c77cdb97313ac8412d248e46212a3be1962d240d65b3ddb2bf4874",
-    "page": "https://github.com/40821/OMovie/releases/tag/v1.3.58",
-    "publishedAt": "2026-12-27T04:36:46Z"
+    "version": "0.1.0",
+    "tag": "v0.1.0-next",
+    "name": "OMovie Next 0.1.0 · Windows（Rust 重写版）",
+    "notes": "OMovie Next 0.1.0 · Windows（Rust 重写版 / Stage 5）\n\n- 电脑端 Rust + Tauri 重写版，单文件免安装，约 7 MB，需要系统自带 WebView2 Runtime\n- 内置 MediaInfo 媒体规格探测、设备与显卡识别、超分档位匹配\n- 官网提供直接下载；安装版旧版仍可在 GitHub Releases 获取",
+    "url": "https://121.199.18.2.sslip.io/downloads/OMovieNext-stage5-win64.exe",
+    "mirrors": [],
+    "size": 7371776,
+    "sha256": "0c5ab7924625ee2cfeefda4f765754d25115a64979bc7aa76a728b540e664e84",
+    "page": "https://121.199.18.2.sslip.io/",
+    "publishedAt": "2026-12-27T07:42:00Z"
   },
   "android": {
-    "version": "3.6.21",
-    "tag": "v3.6.21",
-    "name": "OMovie 3.6.21 · Android",
-    "notes": "OMovie 3.6.21 · Android\n\n- 影片详情短评升级：一次加载 8 页（每页 20 条，按豆瓣接口上限最多约 150 条）\n- 短评整份缓存在本地，重新打开详情或展开更多不再重复请求豆瓣；旧版 8 条缓存自动重拉一次\n- 默认展示 12 条短评，底部支持“展开更多短评”每次追加 20 条\n- 标题栏显示短评总条数",
-    "url": "https://github.com/40821/OMovie/releases/download/v3.6.21/OMovie-3.6.21.apk",
-    "mirrors": [
-      "https://gh-proxy.com/https://github.com/40821/OMovie/releases/download/v3.6.21/OMovie-3.6.21.apk",
-      "https://ghfast.top/https://github.com/40821/OMovie/releases/download/v3.6.21/OMovie-3.6.21.apk"
-    ],
-    "size": 24104802,
-    "sha256": "04e00435b99edab5d6aab7da5b967f93ba4a49a95af8d6386b9bae1021bb69c2",
-    "page": "https://github.com/40821/OMovie/releases/tag/v3.6.21",
-    "publishedAt": "2026-12-27T04:36:55Z"
+    "version": "3.6.22",
+    "tag": "v3.6.22",
+    "name": "OMovie 3.6.22 · Android",
+    "notes": "OMovie 3.6.22 · Android\n\n- 影片详情短评升级：每页 12 条，支持上一页 / 下一页翻页查看\n- 仍一次加载 8 页并整份缓存在本地，翻页不重复请求豆瓣\n- 翻页自动回到短评标题，并避开顶部悬浮按钮",
+    "url": "https://121.199.18.2.sslip.io/downloads/OMovie-3.6.22.apk",
+    "mirrors": [],
+    "size": 24121184,
+    "sha256": "7a5a3bee8ffd95155cf34b06aa34e70ae2fc4614163dd71fd4b315145b1513f5",
+    "page": "https://121.199.18.2.sslip.io/",
+    "publishedAt": "2026-12-27T08:45:00Z"
   }
 }
