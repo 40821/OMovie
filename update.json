@@ -2,10 +2,10 @@
   "updatedAt": "2026-12-27T10:00:42Z",
   "site": "https://121.199.18.2.sslip.io/",
   "windows": {
-    "version": "0.1.0",
-    "tag": "v0.1.0-next",
+    "version": "1.4.0",
+    "tag": "v1.4.0-next",
     "name": "OMovie Next 0.1.0 · Windows（Rust 重写版）",
-    "notes": "OMovie Next 0.1.0 · Windows（Rust 重写版 / Stage 5）\n\n- 电脑端 Rust + Tauri 重写版，单文件免安装，约 7 MB，需要系统自带 WebView2 Runtime\n- 内置 MediaInfo 媒体规格探测、设备与显卡识别、超分档位匹配\n- 官网提供直接下载；安装版旧版仍可在 GitHub Releases 获取",
+    "notes": "OMovie Next 0.1.0 · Windows（Rust 重写版 / Stage 5）\n\n- 版本号 1.4.0 用于让旧版 OMovie Desktop（1.3.x）识别并升级\n- 电脑端 Rust + Tauri 重写版，单文件免安装，约 7 MB，需要系统自带 WebView2 Runtime\n- 内置 MediaInfo 媒体规格探测、设备与显卡识别、超分档位匹配\n- 下载页：https://121.199.18.2.sslip.io/",
     "url": "https://121.199.18.2.sslip.io/downloads/OMovieNext-stage5-win64.exe",
     "mirrors": [],
     "size": 7371776,
