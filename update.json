@@ -1,30 +1,30 @@
 {
-  "updatedAt": "2026-12-27T15:58:57Z",
+  "updatedAt": "2026-12-30T06:01:07Z",
   "site": "https://121.199.18.2.sslip.io/",
   "windows": {
-    "version": "1.4.0",
-    "tag": "v1.4.0-next",
-    "name": "OMovie Next 0.1.0 · Windows（Rust 重写版）",
-    "notes": "OMovie Next 0.1.0 · Windows（Rust 重写版 / Stage 5）\n\n- 版本号 1.4.0 用于让旧版 OMovie Desktop（1.3.x）识别并升级\n- 电脑端 Rust + Tauri 重写版，单文件免安装，约 7 MB，需要系统自带 WebView2 Runtime\n- 首页左下「继续观看」扩展为最多 5 条，并补充依次入场动画\n- 内置 MediaInfo 媒体规格探测、设备与显卡识别、超分档位匹配\n- 下载页：https://121.199.18.2.sslip.io/",
-    "url": "https://121.199.18.2.sslip.io/downloads/OMovieNext-stage5-win64.exe",
+    "version": "2.0.5",
+    "tag": "v2.0.5",
+    "name": "OMovie 2.0.5 · Windows（正式版）",
+    "notes": "OMovie 2.0.5 · Windows 正式版\n\n- 修复软件内更新在某个更新源不可达或停留在旧版本时误判“已是最新”：现在查询全部可用更新源并取最高版本\n- 修复首页 banner 只有右箭头没有左箭头，补齐左侧切换按钮并优化文案间距\n- 保留 2.0.2：封面角标右上角、同步档位 5 秒 / 10 秒 / 30 秒 / 1 分钟、暂停与退出立即推送进度\n- 单文件免安装，约 7.3 MB",
+    "url": "https://121.199.18.2.sslip.io/downloads/OMovie-2.0.5-win64.exe",
     "mirrors": [],
-    "size": 7372288,
-    "sha256": "b3da925aaaa9f08ef7a4792f5cdf498ac7e1e00c5d9fbd94b459af6496dcf222",
+    "size": 7632896,
+    "sha256": "d9186954b8902672348f6c70d56a71d48d2277e458933e64c6a7dce70b67d0e0",
     "page": "https://121.199.18.2.sslip.io/",
-    "publishedAt": "2026-12-27T14:36:00Z"
+    "publishedAt": "2026-12-30T06:01:07Z"
   },
   "android": {
-    "version": "3.6.31",
-    "tag": "v3.6.31",
-    "name": "OMovie 3.6.31 · Android（精简版）",
-    "notes": "OMovie 3.6.31 · Android\n\n- 更新链路加固：更新清单自建服务器 → 官网 → 直连 IP 三源切换；下载支持直连 IP HTTP 备用、Range 续传与 SHA-256 校验，修复更新连接失败\n- 底部导航栏更自然简洁：选中柔光移到按钮正中心，提高悬浮块透明度，去掉多余高光、拖尾以及两层遮罩/投影\n- 封面角标统一设计语言：4K 香槟金、HDR 冰蓝、DV 紫罗兰\n- 保持约 5 MB 精简体积与原签名，可直接覆盖升级",
-    "url": "https://121.199.18.2.sslip.io/downloads/OMovie-3.6.31.apk",
+    "version": "3.6.35",
+    "tag": "v3.6.35",
+    "name": "OMovie 3.6.35 · Android（精简版）",
+    "notes": "OMovie 3.6.35 · Android\n\n- 修复软件内更新在某个更新源不可达或停留在旧版本时误判“已是最新”：现在查询全部可用更新源并取最高版本\n- 保留 3.6.33：同步档位 5 秒 / 10 秒 / 30 秒 / 1 分钟、增量同步与暂停 / 退出立即推送进度\n- 保持约 5 MB 精简体积与原签名，可直接覆盖升级",
+    "url": "https://121.199.18.2.sslip.io/downloads/OMovie-3.6.35.apk",
     "mirrors": [
-      "http://121.199.18.2/downloads/OMovie-3.6.31.apk"
+      "http://121.199.18.2/downloads/OMovie-3.6.35.apk"
     ],
-    "size": 5004858,
-    "sha256": "6d1c2c98d86ea79eca19f3deeee74a47d0e6b0f100573c458801183c33e30335",
+    "size": 5004857,
+    "sha256": "642e432af30028b361b327b9eac4da3c22c08f0afbe1eb800c2f21e77f407052",
     "page": "https://121.199.18.2.sslip.io/",
-    "publishedAt": "2026-12-27T15:58:57Z"
+    "publishedAt": "2026-12-30T06:01:07Z"
   }
 }
