@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-30T06:01:07Z",
+  "updatedAt": "2026-12-31T06:39:37Z",
   "site": "https://121.199.18.2.sslip.io/",
   "windows": {
-    "version": "2.0.5",
-    "tag": "v2.0.5",
-    "name": "OMovie 2.0.5 · Windows（正式版）",
-    "notes": "OMovie 2.0.5 · Windows 正式版\n\n- 修复软件内更新在某个更新源不可达或停留在旧版本时误判“已是最新”：现在查询全部可用更新源并取最高版本\n- 修复首页 banner 只有右箭头没有左箭头，补齐左侧切换按钮并优化文案间距\n- 保留 2.0.2：封面角标右上角、同步档位 5 秒 / 10 秒 / 30 秒 / 1 分钟、暂停与退出立即推送进度\n- 单文件免安装，约 7.3 MB",
-    "url": "https://121.199.18.2.sslip.io/downloads/OMovie-2.0.5-win64.exe",
+    "version": "2.0.6",
+    "tag": "v2.0.6",
+    "name": "OMovie 2.0.6 · Windows（正式版）",
+    "notes": "OMovie 2.0.6 · Windows 正式版\n\n- 修复任务栏与系统托盘小图标显示异常：重做 Windows 标准多尺寸 ICO（小尺寸使用未压缩 BMP 帧），启动时显式设置 256px 图标，托盘使用独立 64px 图标\n- 保留 2.0.5：首页 banner 左右切换箭头、查询全部更新源并取最高版本\n- 保留 2.0.2：封面角标右上角、同步档位 5 秒 / 10 秒 / 30 秒 / 1 分钟、暂停与退出立即推送进度\n- 单文件免安装，约 7.4 MB",
+    "url": "https://121.199.18.2.sslip.io/downloads/OMovie-2.0.6-win64.exe",
     "mirrors": [],
-    "size": 7632896,
-    "sha256": "d9186954b8902672348f6c70d56a71d48d2277e458933e64c6a7dce70b67d0e0",
+    "size": 7736832,
+    "sha256": "c4dad2f5c95f34523327388a6f0d00bedfa0183a6a74ed863626dbc83d4f4826",
     "page": "https://121.199.18.2.sslip.io/",
-    "publishedAt": "2026-12-30T06:01:07Z"
+    "publishedAt": "2026-12-31T06:39:37Z"
   },
   "android": {
     "version": "3.6.35",
