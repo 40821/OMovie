@@ -116,7 +116,7 @@ header{
   background:radial-gradient(ellipse at center, rgba(216,189,146,.13), rgba(216,189,146,0) 70%);
   filter:blur(65px);
 }
-.stack{position:relative;width:100%;aspect-ratio:1650/1379}
+.stack{position:relative;width:100%;aspect-ratio:2200/1379}
 .card{
   position:absolute;inset:0;border-radius:18px;overflow:hidden;isolation:isolate;
   background:#0a0a0c;
@@ -125,25 +125,25 @@ header{
   transition:transform 1.8s cubic-bezier(.22,.7,.28,1), border-color 1s ease, box-shadow 1.6s cubic-bezier(.22,.7,.28,1), filter 1.3s ease;
   will-change:transform;
 }
-/* 只显示原图左侧 3/4（宽度放至 133.333% 后裁切右侧 1/4） */
+/* 保留完整原图 */
 .card > img{
-  position:relative;z-index:0;width:133.333%;max-width:none;height:100%;
+  position:relative;z-index:0;width:100%;height:100%;
   object-fit:cover;object-position:left top;
 }
-/* 缓慢羽化：模糊副本从左侧 30% 处开始渐入，到右缘才完全虚化，没有硬分界 */
+/* 缓慢羽化：模糊副本从画面中部开始渐入，到右缘才完全虚化，没有硬分界 */
 .card::before{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background-repeat:no-repeat;background-position:left top;background-size:133.333% auto;
+  background-repeat:no-repeat;background-position:left top;background-size:100% auto;
   filter:blur(16px) saturate(.92);
-  -webkit-mask-image:linear-gradient(to right, transparent 0%, transparent 28%, rgba(0,0,0,.12) 46%, rgba(0,0,0,.42) 64%, rgba(0,0,0,.82) 84%, #000 100%);
-  mask-image:linear-gradient(to right, transparent 0%, transparent 28%, rgba(0,0,0,.12) 46%, rgba(0,0,0,.42) 64%, rgba(0,0,0,.82) 84%, #000 100%);
+  -webkit-mask-image:linear-gradient(to right, transparent 0%, transparent 48%, rgba(0,0,0,.07) 60%, rgba(0,0,0,.28) 74%, rgba(0,0,0,.68) 88%, #000 100%);
+  mask-image:linear-gradient(to right, transparent 0%, transparent 48%, rgba(0,0,0,.07) 60%, rgba(0,0,0,.28) 74%, rgba(0,0,0,.68) 88%, #000 100%);
 }
 .card--home::before{background-image:url("assets/showcase-home.jpg")}
 .card--player::before{background-image:url("assets/showcase-player.jpg")}
 /* 右缘轻轻融进背景，同时保留卡片顶部高光 */
 .card::after{
   content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(to right, rgba(5,5,5,0) 52%, rgba(5,5,5,.14) 76%, rgba(5,5,5,.46) 100%);
+  background:linear-gradient(to right, rgba(5,5,5,0) 58%, rgba(5,5,5,.08) 76%, rgba(5,5,5,.34) 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.09);
 }
 
@@ -153,11 +153,11 @@ header{
   transform:translate(2.2%, 3.1%) scale(.985);
   filter:brightness(.9);
 }
-.visual:hover .card--home{
+.visual.player-open .card--home{
   transform:translate(-1.4%, -1.6%) scale(.972);
   border-color:rgba(255,255,255,.13);
 }
-.visual:hover .card--player{
+.visual.player-open .card--player{
   z-index:3;
   transform:translate(7.5%, 24%) scale(.8);
   border-color:rgba(216,189,146,.24);
@@ -181,7 +181,7 @@ footer{
   .wordmark{font-size:clamp(58px,12vw,82px)}
   .visual{padding-bottom:0}
   .stack{display:flex;flex-direction:column;gap:22px;aspect-ratio:auto}
-  .card{position:relative;inset:auto;width:100%;aspect-ratio:1650/1379;transform:none!important;filter:none}
+  .card{position:relative;inset:auto;width:100%;aspect-ratio:2200/1379;transform:none!important;filter:none}
   .card > img{height:100%}
   .card--home,.card--player{z-index:auto}
   footer{padding-top:8px}
@@ -282,7 +282,7 @@ html.modal-open{overflow:hidden}
       <h1 class="wordmark"><span class="o">O</span><span class="rest">Movie</span></h1>
       <p class="tagline">直连你自己的影视库。</p>
       <div class="actions">
-        <a class="btn btn-primary" href="https://121.199.18.2.sslip.io/downloads/OMovie-2.0.18-win64.exe">
+        <a class="btn btn-primary" id="windowsBtn" href="https://121.199.18.2.sslip.io/downloads/OMovie-2.0.18-win64.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
           <span>下载 Windows</span>
         </a>
@@ -355,6 +355,16 @@ html.modal-open{overflow:hidden}
     document.documentElement.classList.remove('modal-open');
     androidBtn.focus();
   });
+
+  // 悬停「下载 Windows」按钮时展开右侧播放器截图；鼠标移到图片上不触发
+  var windowsBtn=document.getElementById('windowsBtn');
+  var visual=document.querySelector('.visual');
+  function openPlayer(){ visual.classList.add('player-open'); }
+  function closePlayer(){ visual.classList.remove('player-open'); }
+  windowsBtn.addEventListener('mouseenter',openPlayer);
+  windowsBtn.addEventListener('mouseleave',closePlayer);
+  windowsBtn.addEventListener('focus',openPlayer);
+  windowsBtn.addEventListener('blur',closePlayer);
 })();
 </script>
 </body>
