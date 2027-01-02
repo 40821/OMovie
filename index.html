@@ -116,52 +116,57 @@ header{
   background:radial-gradient(ellipse at center, rgba(216,189,146,.13), rgba(216,189,146,0) 70%);
   filter:blur(65px);
 }
-.stack{position:relative;width:100%;aspect-ratio:2200/1379}
+.stack{position:relative;width:100%;aspect-ratio:2200/1379;perspective:1600px;transform-style:preserve-3d}
 .card{
   position:absolute;inset:0;border-radius:18px;overflow:hidden;isolation:isolate;
   background:#0a0a0c;
   border:1px solid var(--line);
   box-shadow:0 40px 100px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.55);
   transition:transform 1.8s cubic-bezier(.22,.7,.28,1), border-color 1s ease, box-shadow 1.6s cubic-bezier(.22,.7,.28,1), filter 1.3s ease;
-  will-change:transform;
+  will-change:transform,filter;
+  pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transform-style:preserve-3d;
 }
 /* 保留完整原图 */
 .card > img{
   position:relative;z-index:0;width:100%;height:100%;
   object-fit:cover;object-position:left top;
 }
-/* 缓慢羽化：模糊副本从画面中部开始渐入，到右缘才完全虚化，没有硬分界 */
+/* 深虚化 + 长距离平滑羽化：模糊副本从画面中段渐入，到右缘完全虚化，没有硬分界 */
 .card::before{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background-repeat:no-repeat;background-position:left top;background-size:100% auto;
-  filter:blur(16px) saturate(.92);
-  -webkit-mask-image:linear-gradient(to right, transparent 0%, transparent 48%, rgba(0,0,0,.07) 60%, rgba(0,0,0,.28) 74%, rgba(0,0,0,.68) 88%, #000 100%);
-  mask-image:linear-gradient(to right, transparent 0%, transparent 48%, rgba(0,0,0,.07) 60%, rgba(0,0,0,.28) 74%, rgba(0,0,0,.68) 88%, #000 100%);
+  filter:blur(30px) saturate(.9);
+  -webkit-mask-image:linear-gradient(to right, transparent 0%, transparent 30%, rgba(0,0,0,.015) 40%, rgba(0,0,0,.055) 50%, rgba(0,0,0,.13) 60%, rgba(0,0,0,.25) 70%, rgba(0,0,0,.43) 79%, rgba(0,0,0,.64) 87%, rgba(0,0,0,.83) 94%, #000 100%);
+  mask-image:linear-gradient(to right, transparent 0%, transparent 30%, rgba(0,0,0,.015) 40%, rgba(0,0,0,.055) 50%, rgba(0,0,0,.13) 60%, rgba(0,0,0,.25) 70%, rgba(0,0,0,.43) 79%, rgba(0,0,0,.64) 87%, rgba(0,0,0,.83) 94%, #000 100%);
 }
 .card--home::before{background-image:url("assets/showcase-home.jpg")}
 .card--player::before{background-image:url("assets/showcase-player.jpg")}
 /* 右缘轻轻融进背景，同时保留卡片顶部高光 */
 .card::after{
   content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(to right, rgba(5,5,5,0) 58%, rgba(5,5,5,.08) 76%, rgba(5,5,5,.34) 100%);
+  background:linear-gradient(to right, rgba(5,5,5,0) 54%, rgba(5,5,5,.045) 70%, rgba(5,5,5,.20) 86%, rgba(5,5,5,.44) 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.09);
 }
 
-.card--home{z-index:2}
+.card--home{
+  z-index:2;transform-origin:left center;transform:rotateY(0deg) translateZ(0);
+}
 .card--player{
   z-index:1;
   transform:translate(2.2%, 3.1%) scale(.985);
-  filter:brightness(.9);
+  filter:brightness(.86);
 }
+/* 翻页：首页截图像书页一样绕左边缘翻走，露出下方的播放器截图 */
 .visual.player-open .card--home{
-  transform:translate(-1.4%, -1.6%) scale(.972);
+  transform:rotateY(-90deg) translateZ(42px);
   border-color:rgba(255,255,255,.13);
+  box-shadow:34px 48px 90px -18px rgba(0,0,0,.82);
 }
 .visual.player-open .card--player{
-  z-index:3;
-  transform:translate(7.5%, 24%) scale(.8);
-  border-color:rgba(216,189,146,.24);
-  box-shadow:0 44px 110px -20px rgba(0,0,0,.96), 0 0 60px rgba(216,189,146,.07);
+  transform:translate(0, 0) scale(1);
+  border-color:rgba(216,189,146,.2);
+  box-shadow:0 44px 110px -20px rgba(0,0,0,.96), 0 0 60px rgba(216,189,146,.06);
   filter:brightness(1);
 }
 
@@ -181,7 +186,7 @@ footer{
   .wordmark{font-size:clamp(58px,12vw,82px)}
   .visual{padding-bottom:0}
   .stack{display:flex;flex-direction:column;gap:22px;aspect-ratio:auto}
-  .card{position:relative;inset:auto;width:100%;aspect-ratio:2200/1379;transform:none!important;filter:none}
+  .card{position:relative;inset:auto;width:100%;aspect-ratio:2200/1379;transform:none!important;filter:none;pointer-events:auto;backface-visibility:visible}
   .card > img{height:100%}
   .card--home,.card--player{z-index:auto}
   footer{padding-top:8px}
@@ -196,7 +201,7 @@ footer{
   .actions{margin-top:26px;gap:10px}
   .btn{height:42px;font-size:12.5px;padding:0 16px}
   .card{border-radius:13px}
-  .card::before{filter:blur(11px) saturate(.92)}
+  .card::before{filter:blur(19px) saturate(.9)}
   footer{padding-bottom:28px}
 }
 
