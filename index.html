@@ -199,6 +199,55 @@ footer{
   .card::before{filter:blur(11px) saturate(.92)}
   footer{padding-bottom:28px}
 }
+
+/* Android 扫码下载弹窗（仅桌面端） */
+.qr-dialog{
+  margin:auto;padding:0;border:0;background:transparent;color:var(--text);
+  width:min(318px,calc(100vw - 36px));max-width:none;overflow:visible;
+}
+.qr-dialog::backdrop{
+  background:rgba(3,3,4,.72);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+.qr-dialog[open]{animation:qrPop .42s cubic-bezier(.22,.8,.28,1) both}
+.qr-dialog[open]::backdrop{animation:fade .32s ease both}
+.qr-panel{
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  padding:26px 24px 24px;border-radius:24px;
+  background:linear-gradient(165deg,#141416 0%,#0b0b0d 100%);
+  border:1px solid rgba(255,255,255,.11);
+  box-shadow:0 50px 120px -22px rgba(0,0,0,.95), 0 0 80px rgba(216,189,146,.06), inset 0 1px 0 rgba(255,255,255,.07);
+}
+.qr-panel::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(65% 42% at 50% 0%, rgba(216,189,146,.12), rgba(216,189,146,0) 72%);
+}
+.qr-close{
+  position:absolute;top:13px;right:13px;z-index:2;display:grid;place-items:center;
+  width:30px;height:30px;padding:0;border-radius:999px;cursor:pointer;
+  color:rgba(255,255,255,.58);background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.09);
+  transition:background .22s ease,color .22s ease,transform .22s ease;
+}
+.qr-close:hover{background:rgba(255,255,255,.11);color:#fff;transform:scale(1.05)}
+.qr-close:active{transform:scale(.96)}
+.qr-close svg{width:13px;height:13px}
+.qr-head{
+  margin:0 0 18px;font-family:"Outfit",sans-serif;font-size:12px;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.58);
+}
+.qr-box{
+  position:relative;width:206px;height:206px;padding:10px;border-radius:17px;
+  background:#f5f4ef;box-shadow:0 0 0 1px rgba(255,255,255,.4), 0 18px 44px rgba(0,0,0,.5);
+}
+.qr-box img{width:100%;height:100%;image-rendering:pixelated}
+.qr-note{
+  margin:15px 0 17px;font-size:12px;letter-spacing:.05em;color:var(--muted);
+}
+.qr-download{width:100%;height:43px;font-size:13px}
+@keyframes qrPop{from{opacity:0;transform:translateY(14px) scale(.955)}to{opacity:1;transform:none}}
+html.modal-open{overflow:hidden}
+
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
@@ -237,7 +286,7 @@ footer{
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
           <span>下载 Windows</span>
         </a>
-        <a class="btn btn-ghost" href="https://121.199.18.2.sslip.io/downloads/OMovie-3.6.35.apk">
+        <a class="btn btn-ghost" id="androidBtn" href="https://121.199.18.2.sslip.io/downloads/OMovie-3.6.35.apk" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
           <span>下载 Android</span>
         </a>
@@ -258,5 +307,55 @@ footer{
 
   <footer>© 2026 OULEI</footer>
 </div>
+
+<dialog class="qr-dialog" id="androidDialog" aria-labelledby="qrHead">
+  <div class="qr-panel">
+    <button class="qr-close" id="qrClose" type="button" aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <p class="qr-head" id="qrHead">扫码下载 Android</p>
+    <div class="qr-box">
+      <img src="assets/android-qr.svg" alt="Android 安装包下载二维码" width="186" height="186">
+    </div>
+    <p class="qr-note">手机扫码获取 APK 安装包</p>
+    <a class="btn btn-primary qr-download" href="https://121.199.18.2.sslip.io/downloads/OMovie-3.6.35.apk" download>下载 APK 安装包</a>
+  </div>
+</dialog>
+<script>
+(function(){
+  var androidBtn=document.getElementById('androidBtn');
+  var dialog=document.getElementById('androidDialog');
+  var closeBtn=document.getElementById('qrClose');
+  function isMobileUI(){
+    var ua=navigator.userAgent||'';
+    if(/Android|iPhone|iPad|iPod|Mobile|HarmonyOS|OpenHarmony/i.test(ua)) return true;
+    if((navigator.maxTouchPoints||0)>1 && window.matchMedia('(pointer:coarse)').matches) return true;
+    return false;
+  }
+  function openQr(){
+    if(!dialog||typeof dialog.showModal!=='function') return;
+    if(isMobileUI()) return false;
+    dialog.showModal();
+    document.documentElement.classList.add('modal-open');
+    return true;
+  }
+  function closeQr(){
+    if(dialog&&dialog.open) dialog.close();
+  }
+  androidBtn.addEventListener('click',function(e){
+    if(isMobileUI()) return;
+    e.preventDefault();
+    openQr();
+  });
+  closeBtn.addEventListener('click',closeQr);
+  dialog.addEventListener('click',function(e){
+    if(e.target===dialog) closeQr();
+  });
+  dialog.addEventListener('close',function(){
+    document.documentElement.classList.remove('modal-open');
+    androidBtn.focus();
+  });
+})();
+</script>
 </body>
 </html>
