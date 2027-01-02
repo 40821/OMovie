@@ -1,17 +1,19 @@
 {
-  "updatedAt": "2027-01-02T09:45:41Z",
+  "updatedAt": "2027-01-02T09:59:29Z",
   "site": "https://121.199.18.2.sslip.io/",
   "windows": {
     "version": "2.0.18",
     "tag": "v2.0.18",
     "name": "OMovie 2.0.18 · Windows（正式版）",
     "notes": "OMovie 2.0.18 · Windows 正式版\n\n- 修复手动点击「原画」后仍停在超清线路：切换时严格请求并校验所选画质，原画线路暂不可用时会明确提示，不再静默回退\n- 影片详情页豆瓣评论头像改为暗色系；播放器右侧影评移除头像与时间，只保留昵称和评分\n- 影片详情页与播放器右侧影评均新增排序菜单，支持按热度、按时间、按评分，重复点击当前项可切换升序 / 降序\n- 影评来源移除「本地缓存」字样，仅保留「豆瓣」字样与豆瓣小图标\n- 设置页每次刷新账号信息时都会强制重新拉取并更新夸克头像\n- 单文件免安装，约 7.4 MB",
-    "url": "https://121.199.18.2.sslip.io/downloads/OMovie-2.0.18-win64.exe",
-    "mirrors": [],
+    "url": "http://121.199.18.2/downloads/OMovie-2.0.18-win64.exe",
+    "mirrors": [
+      "https://121.199.18.2.sslip.io/downloads/OMovie-2.0.18-win64.exe"
+    ],
     "size": 7773696,
     "sha256": "af692805d225b9641c1a4db56f70f67bf78f8f433e6d903313095e7eaad34e60",
     "page": "https://121.199.18.2.sslip.io/",
-    "publishedAt": "2027-01-02T09:45:41Z"
+    "publishedAt": "2027-01-02T09:59:29Z"
   },
   "android": {
     "version": "3.6.35",
