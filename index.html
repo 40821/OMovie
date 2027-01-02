@@ -63,9 +63,9 @@ header{
 
 /* 主区：左文字下载，右堆叠截图 */
 .layout{
-  display:grid;grid-template-columns:minmax(280px,356px) minmax(0,1fr);
-  gap:clamp(32px,4.5vw,64px);align-items:center;
-  min-height:calc(100vh - 174px);padding:28px 0 38px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);
+  gap:clamp(36px,4.5vw,64px);align-items:center;
+  min-height:calc(100vh - 174px);padding:20px 0 30px;
 }
 
 .copy{
@@ -106,9 +106,9 @@ header{
 .btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.24)}
 .btn:active{transform:translateY(0) scale(.98)}
 
-/* 右侧视觉：两张截图叠放，右侧 1/4 虚化；悬停展开播放器 */
+/* 右侧视觉：两张截图叠放，仅保留左侧 3/4，右缘缓慢羽化虚化；悬停展开播放器 */
 .visual{
-  position:relative;width:100%;padding-bottom:15.5%;
+  position:relative;width:100%;padding-bottom:12%;
   animation:shotIn 1.15s var(--ease) .18s both;
 }
 .visual::before{
@@ -116,28 +116,35 @@ header{
   background:radial-gradient(ellipse at center, rgba(216,189,146,.13), rgba(216,189,146,0) 70%);
   filter:blur(65px);
 }
-.stack{position:relative;width:100%;aspect-ratio:2200/1379}
+.stack{position:relative;width:100%;aspect-ratio:1650/1379}
 .card{
-  position:absolute;inset:0;border-radius:18px;overflow:hidden;
+  position:absolute;inset:0;border-radius:18px;overflow:hidden;isolation:isolate;
   background:#0a0a0c;
   border:1px solid var(--line);
   box-shadow:0 40px 100px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.55);
-  transition:transform .85s var(--ease), border-color .4s ease, box-shadow .6s var(--ease), filter .6s ease;
+  transition:transform 1.8s cubic-bezier(.22,.7,.28,1), border-color 1s ease, box-shadow 1.6s cubic-bezier(.22,.7,.28,1), filter 1.3s ease;
   will-change:transform;
 }
-.card > img{width:100%;height:100%;object-fit:cover;object-position:left top}
-.card::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.09);
+/* 只显示原图左侧 3/4（宽度放至 133.333% 后裁切右侧 1/4） */
+.card > img{
+  position:relative;z-index:0;width:133.333%;max-width:none;height:100%;
+  object-fit:cover;object-position:left top;
 }
-/* 图片右侧四分之一虚化，视觉中心回到画面左侧内容 */
-.card .blur-edge{
-  position:absolute;top:0;right:0;bottom:0;width:25%;pointer-events:none;
-  -webkit-backdrop-filter:blur(15px) saturate(.92);
-  backdrop-filter:blur(15px) saturate(.92);
-  background:linear-gradient(to left, rgba(5,5,5,.42), rgba(5,5,5,0));
-  -webkit-mask-image:linear-gradient(to left, #000 0%, #000 54%, transparent 100%);
-  mask-image:linear-gradient(to left, #000 0%, #000 54%, transparent 100%);
+/* 缓慢羽化：模糊副本从左侧 30% 处开始渐入，到右缘才完全虚化，没有硬分界 */
+.card::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-repeat:no-repeat;background-position:left top;background-size:133.333% auto;
+  filter:blur(16px) saturate(.92);
+  -webkit-mask-image:linear-gradient(to right, transparent 0%, transparent 28%, rgba(0,0,0,.12) 46%, rgba(0,0,0,.42) 64%, rgba(0,0,0,.82) 84%, #000 100%);
+  mask-image:linear-gradient(to right, transparent 0%, transparent 28%, rgba(0,0,0,.12) 46%, rgba(0,0,0,.42) 64%, rgba(0,0,0,.82) 84%, #000 100%);
+}
+.card--home::before{background-image:url("assets/showcase-home.jpg")}
+.card--player::before{background-image:url("assets/showcase-player.jpg")}
+/* 右缘轻轻融进背景，同时保留卡片顶部高光 */
+.card::after{
+  content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(to right, rgba(5,5,5,0) 52%, rgba(5,5,5,.14) 76%, rgba(5,5,5,.46) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09);
 }
 
 .card--home{z-index:2}
@@ -147,12 +154,12 @@ header{
   filter:brightness(.9);
 }
 .visual:hover .card--home{
-  transform:translate(-1.6%, -1.8%) scale(.968);
+  transform:translate(-1.4%, -1.6%) scale(.972);
   border-color:rgba(255,255,255,.13);
 }
 .visual:hover .card--player{
   z-index:3;
-  transform:translate(8%, 26%) scale(.78);
+  transform:translate(7.5%, 24%) scale(.8);
   border-color:rgba(216,189,146,.24);
   box-shadow:0 44px 110px -20px rgba(0,0,0,.96), 0 0 60px rgba(216,189,146,.07);
   filter:brightness(1);
@@ -174,8 +181,8 @@ footer{
   .wordmark{font-size:clamp(58px,12vw,82px)}
   .visual{padding-bottom:0}
   .stack{display:flex;flex-direction:column;gap:22px;aspect-ratio:auto}
-  .card{position:relative;inset:auto;width:100%;transform:none!important;filter:none}
-  .card > img{height:auto;aspect-ratio:2200/1379}
+  .card{position:relative;inset:auto;width:100%;aspect-ratio:1650/1379;transform:none!important;filter:none}
+  .card > img{height:100%}
   .card--home,.card--player{z-index:auto}
   footer{padding-top:8px}
 }
@@ -189,7 +196,7 @@ footer{
   .actions{margin-top:26px;gap:10px}
   .btn{height:42px;font-size:12.5px;padding:0 16px}
   .card{border-radius:13px}
-  .card .blur-edge{-webkit-backdrop-filter:blur(10px) saturate(.92);backdrop-filter:blur(10px) saturate(.92)}
+  .card::before{filter:blur(11px) saturate(.92)}
   footer{padding-bottom:28px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -241,11 +248,9 @@ footer{
       <div class="stack">
         <div class="card card--home">
           <img src="assets/showcase-home.jpg" alt="OMovie 桌面端首页" decoding="async">
-          <span class="blur-edge" aria-hidden="true"></span>
         </div>
         <div class="card card--player">
           <img src="assets/showcase-player.jpg" alt="OMovie 弹出式播放器" decoding="async">
-          <span class="blur-edge" aria-hidden="true"></span>
         </div>
       </div>
     </section>
