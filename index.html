@@ -122,23 +122,23 @@ header{
   background:#0a0a0c;
   border:1px solid var(--line);
   box-shadow:0 40px 100px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.55);
-  transition:transform 1.8s cubic-bezier(.22,.7,.28,1), border-color 1s ease, box-shadow 1.6s cubic-bezier(.22,.7,.28,1), filter 1.3s ease;
+  transition:transform 1.55s cubic-bezier(.22,.7,.28,1), border-color .9s ease, box-shadow 1.4s cubic-bezier(.22,.7,.28,1), filter 1.2s ease;
   will-change:transform,filter;
   pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  transform-style:preserve-3d;
 }
 /* 保留完整原图 */
 .card > img{
   position:relative;z-index:0;width:100%;height:100%;
   object-fit:cover;object-position:left top;
 }
-/* 深虚化 + 长距离平滑羽化：模糊副本从画面中段渐入，到右缘完全虚化，没有硬分界 */
+/* 三倍深虚化 + 长距离平滑羽化：模糊副本向外扩一圈避免边缘透出原图，再按曲线从画面中段渐入 */
 .card::before{
-  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background-repeat:no-repeat;background-position:left top;background-size:100% auto;
-  filter:blur(30px) saturate(.9);
-  -webkit-mask-image:linear-gradient(to right, transparent 0%, transparent 30%, rgba(0,0,0,.015) 40%, rgba(0,0,0,.055) 50%, rgba(0,0,0,.13) 60%, rgba(0,0,0,.25) 70%, rgba(0,0,0,.43) 79%, rgba(0,0,0,.64) 87%, rgba(0,0,0,.83) 94%, #000 100%);
-  mask-image:linear-gradient(to right, transparent 0%, transparent 30%, rgba(0,0,0,.015) 40%, rgba(0,0,0,.055) 50%, rgba(0,0,0,.13) 60%, rgba(0,0,0,.25) 70%, rgba(0,0,0,.43) 79%, rgba(0,0,0,.64) 87%, rgba(0,0,0,.83) 94%, #000 100%);
+  content:"";position:absolute;inset:-50%;z-index:1;pointer-events:none;
+  background-repeat:no-repeat;background-position:50% 50%;background-size:50% auto;
+  filter:blur(90px) saturate(.9);
+  /* 伪元素宽高是卡片的 2 倍，可见卡片对应 25%–75%，以下渐变已按该范围换算 */
+  -webkit-mask-image:linear-gradient(to right, transparent 0%, transparent 42.5%, rgba(0,0,0,.02) 47.5%, rgba(0,0,0,.08) 52%, rgba(0,0,0,.22) 56%, rgba(0,0,0,.48) 60%, rgba(0,0,0,.78) 64%, rgba(0,0,0,.95) 68%, #000 71.5%);
+  mask-image:linear-gradient(to right, transparent 0%, transparent 42.5%, rgba(0,0,0,.02) 47.5%, rgba(0,0,0,.08) 52%, rgba(0,0,0,.22) 56%, rgba(0,0,0,.48) 60%, rgba(0,0,0,.78) 64%, rgba(0,0,0,.95) 68%, #000 71.5%);
 }
 .card--home::before{background-image:url("assets/showcase-home.jpg")}
 .card--player::before{background-image:url("assets/showcase-player.jpg")}
@@ -201,7 +201,7 @@ footer{
   .actions{margin-top:26px;gap:10px}
   .btn{height:42px;font-size:12.5px;padding:0 16px}
   .card{border-radius:13px}
-  .card::before{filter:blur(19px) saturate(.9)}
+  .card::before{filter:blur(57px) saturate(.9)}
   footer{padding-bottom:28px}
 }
 
